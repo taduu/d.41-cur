@@ -1,0 +1,28 @@
+Etap 4 - dlug walutowy pozostalych jednostek sektora S.13 (JST i inne): materialy zrodlowe
+
+Wszystkie pliki sa zapisane dokladnie tak, jak zwrocil je serwer. Adres pobrania, czas i SHA-256: zrodla.csv.
+
+Pliki
+ebc_dlug_S13_roczny_razem.csv         EBC GFS: dlug EDP sektora S.13 (skonsolidowany), wszystkie waluty, rocznie, mln zl
+ebc_dlug_S13_roczny_waluty_obce.csv   EBC GFS: dlug EDP S.13 w walutach innych niz zloty (X1), rocznie, mln zl
+ebc_dlug_S13_roczny_euro.csv          EBC GFS: dlug EDP S.13 w euro (XPC), rocznie, mln zl
+ebc_dlug_S13_roczny_inne_waluty.csv   EBC GFS: dlug EDP S.13 w walutach innych niz zloty i euro (XNC), rocznie, mln zl
+ebc_dlug_S13_kwartalny.csv            EBC GFS: dlug EDP S.13 (skonsolidowany), kwartalnie, mln zl - do etapu 5
+ebc_D41_S13_kwartalne.csv             EBC GFS: odsetki D.41 sektora S.13, kwartalnie, mln zl - do etapu 5
+eurostat_D41_S13_kwartalne.csv        Eurostat gov_10q_ggnfa: D.41 S.13 (D41PAY, NSA, mln zl), kwartalnie - kontrola pliku EBC
+zrodla.csv                            plik, url, pobrano_utc, sha256
+
+Kolumny w plikach EBC (format csvdata): KEY - klucz szeregu, TIME_PERIOD - okres (RRRR albo RRRR-Qn),
+OBS_VALUE - wartosc, UNIT_MULT = 6 - miliony, TITLE - nazwa szeregu. Pozostale kolumny to wymiary klucza i metadane.
+W pliku Eurostatu: TIME_PERIOD, OBS_VALUE (mln zl), OBS_FLAG.
+Stany dlugu sa na koniec okresu i wg EBC/Eurostatu juz po swapach walutowych (MGDD 8.3.2).
+
+Metoda
+1. Stan na koniec roku: dlug S.13 w walutach obcych (X1) minus dlug walutowy Skarbu Panstwa (etapy 1-2)
+   i funduszy BGK (etapy 3a-3b). Reszta to dlug walutowy JST i pozostalych jednostek sektora.
+2. Reszte przeliczamy na EUR srednim kursem NBP z ostatniego dnia roboczego roku i interpolujemy liniowo
+   w walucie (EUR) miedzy koncami lat, kwartal po kwartale.
+3. Stan kwartalny w EUR przeliczamy na zl kursem z konca kwartalu (stan) i srednim kursem kwartalu (odsetki).
+4. Odsetki w kwartale [mln EUR] = sredni stan z poczatku i konca kwartalu x (EURIBOR 6M + marza) / 400,
+   EURIBOR 6M jako srednia kwartalna z arkusza kursow i stop (etap 1).
+5. Marza 0,38 pp to zalozenie (jak w etapie 2), nie wartosc z dokumentu.

@@ -35,7 +35,8 @@
 
 suppressPackageStartupMessages({ library(readxl); library(openxlsx) })
 a <- commandArgs(trailingOnly = TRUE)
-if (length(a) < 2) stop("Uzycie: Rscript etap3a_obligacje_BGK.R BAZA_BGK.xlsx KURSY_STOPY.xlsx [WYNIK.xlsx]")
+if (length(a) < 2) a <- c(intersect(c("Baza obligacji 2.xlsx", "baza_obligacji_BGK.xlsx"), list.files())[1], "kursy_stopy_wzor.xlsx", "etap3a_wynik.xlsx")  # bez argumentow: pliki z biezacego folderu
+if (is.na(a[1])) stop("Brak pliku bazy BGK w folderze (Baza obligacji 2.xlsx albo baza_obligacji_BGK.xlsx)")
 PLIK_BAZA <- a[1]; PLIK_KS <- a[2]; PLIK_WYNIK <- if (length(a) >= 3) a[3] else "etap3a_wynik.xlsx"
 
 # ------------------------------------------------------------------ ustawienia
@@ -67,21 +68,25 @@ procent <- function(v) {             # 0,0175 / "1,75%" / "99,810%" -> liczba w 
   x <- suppressWarnings(as.numeric(sub(",", ".", sub("%", "", t))))
   ifelse(p, x, x * 100)
 }
-minus_mies <- function(d, n) {
-  y <- as.integer(format(d, "%Y")); m <- as.integer(format(d, "%m")) - n; dd <- as.integer(format(d, "%d"))
+minus_mies <- function(d, n) {       # d - n miesiecy, dzien przyciety do konca miesiaca (wektorowo, bez tekstu)
+  l <- as.POSIXlt(d); y <- l$year + 1900L; m <- l$mon + 1L - n; dd <- l$mday
   y <- y + (m - 1) %/% 12; m <- (m - 1) %% 12 + 1
-  ost <- as.integer(format(as.Date(sprintf("%04d-%02d-01", y + (m == 12), m %% 12 + 1)) - 1, "%d"))
-  as.Date(sprintf("%04d-%02d-%02d", y, m, pmin(dd, ost)))
+  ost <- c(31L, 28L, 31L, 30L, 31L, 30L, 31L, 31L, 30L, 31L, 30L, 31L)[m] +
+         (m == 2 & ((y %% 4 == 0 & y %% 100 != 0) | y %% 400 == 0))
+  # dzien juliański 1. dnia miesiaca (algorytm "days from civil"), potem + dzien
+  yy <- y - (m <= 2); era <- yy %/% 400; yoe <- yy - era * 400
+  doy <- (153 * (m + ifelse(m > 2, -3, 9)) + 2) %/% 5
+  doe <- yoe * 365 + yoe %/% 4 - yoe %/% 100 + doy
+  as.Date(era * 146097 + doe - 719468 + pmin(dd, ost) - 1, origin = "1970-01-01")
 }
-daty_kuponow <- function(wykup, f, od, do) {
-  d <- as.Date(character()); k <- 0
-  repeat {
-    t <- minus_mies(wykup, k * 12 %/% f)
-    if (t < minus_mies(od, 12)) break
-    if (t <= do) d <- c(d, t)
-    k <- k + 1
-  }
-  sort(d)
+daty_kuponow <- function(wykup, f, od, do) {   # od daty wykupu wstecz co 12/f miesiecy (wektorowo)
+  krok <- 12 %/% f
+  if (is.na(krok) || krok < 1) stop("zla liczba kuponow w roku: ", f)
+  gr <- minus_mies(od, 12)
+  lw <- as.POSIXlt(wykup); lg <- as.POSIXlt(gr)
+  nm <- (lw$year - lg$year) * 12 + (lw$mon - lg$mon)
+  t <- minus_mies(wykup, (0:max(0, nm %/% krok + 2)) * krok)
+  sort(t[t >= gr & t <= do])
 }
 
 # ------------------------------------------------------------------ kursy
@@ -170,6 +175,7 @@ lastq <- function(v) as.numeric(tapply(v, KWD, function(x) x[length(x)])[QQ])
 meanq <- function(v) as.numeric(tapply(v, KWD, mean)[QQ])
 dl <- list()
 for (i in seq_len(nrow(serie))) {
+  if (i %% 20 == 0 || i == nrow(serie)) { cat(sprintf("seria %d z %d\n", i, nrow(serie))); flush.console() }
   r <- serie[i, ]; s <- r$seria
   t <- data.frame(kwartal = QQ, seria = s, d41_mln_waluty = as.numeric(d41_efektywna(r)),
                   stan_koniec_mln_waluty = lastq(N[[s]]), stan_sredni_mln_waluty = meanq(N[[s]]), stringsAsFactors = FALSE)

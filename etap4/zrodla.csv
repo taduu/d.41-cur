@@ -1,8 +1,0 @@
-plik,url,pobrano_utc,sha256
-ebc_dlug_S13_roczny_razem.csv,https://data-api.ecb.europa.eu/service/data/GFS/A.N.PL.W0.S13.S1.C.L.LE.GD.T._Z.XDC._T.F.V.N._T?format=csvdata,2026-12-20T07:20:31Z,c700dfc463884aaf2632ebb7b1bc1f5afdf382a599895d094b4d814f96030ff2
-ebc_dlug_S13_roczny_waluty_obce.csv,https://data-api.ecb.europa.eu/service/data/GFS/A.N.PL.W0.S13.S1.C.L.LE.GD.T._Z.XDC.X1.F.V.N._T?format=csvdata,2026-12-20T07:20:53Z,d67c21a4216056cf39f06eb21afd8b139d21a5eaa304433e1d6523fcc39f513a
-ebc_dlug_S13_roczny_euro.csv,https://data-api.ecb.europa.eu/service/data/GFS/A.N.PL.W0.S13.S1.C.L.LE.GD.T._Z.XDC.XPC.F.V.N._T?format=csvdata,2026-12-20T07:21:13Z,b24fd8edf72e7f66eeec7822127a4dc73dfd718b97d26150173524482e7c595d
-ebc_dlug_S13_roczny_inne_waluty.csv,https://data-api.ecb.europa.eu/service/data/GFS/A.N.PL.W0.S13.S1.C.L.LE.GD.T._Z.XDC.XNC.F.V.N._T?format=csvdata,2026-12-20T07:21:19Z,73ed55b12e4870c84d83790acb3a3ddeac4394fe03a767bcd8dcb7279861ac99
-ebc_dlug_S13_kwartalny.csv,https://data-api.ecb.europa.eu/service/data/GFS/Q.N.PL.W0.S13.S1.C.L.LE.GD.T._Z.XDC._T.F.V.N._T?format=csvdata,2026-12-20T07:44:20Z,97a7f4de83be8ac7d78f70fcf24307d66bdd96dc6b30790eb5d6b1257c2d9a0f
-ebc_D41_S13_kwartalne.csv,https://data-api.ecb.europa.eu/service/data/GFS/Q.N.PL.W0.S13.S1.C.D.D41._Z._Z._T.XDC._Z.S.V.N._T?format=csvdata,2026-12-20T07:44:11Z,b4cbb675d4110b27719a2f309491d258b1c425758ca410e1ba718082dcfc1067
-eurostat_D41_S13_kwartalne.csv,https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/gov_10q_ggnfa/Q.MIO_NAC.NSA.S13.D41PAY.PL?format=SDMX-CSV,2026-12-20T07:53:15Z,b8bb2c64aa0a871a7ab11d38b5ed5da94c92164d2d5df599b200cda0dc515f4d

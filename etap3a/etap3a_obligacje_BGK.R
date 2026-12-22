@@ -4,7 +4,7 @@
 # Uzycie:
 #   Rscript etap3a_obligacje_BGK.R  BAZA_BGK.xlsx  KURSY_STOPY.xlsx  [WYNIK.xlsx]
 # np.
-#   Rscript etap3a_obligacje_BGK.R "Baza obligacji 2.xlsx" kursy_stopy.xlsx etap3a_wynik.xlsx
+#   Rscript etap3a_obligacje_BGK.R zrodla/baza_obligacji_BGK.xlsx ../etap1/zrodla/kursy_stopy_wzor.xlsx etap3a_wynik.xlsx
 #
 # Wejscie:
 #   1. Baza obligacji BGK (pierwszy arkusz, naglowki w 1. wierszu): seria, data emisji, data wykupu, ISIN, typ transakcji
@@ -35,14 +35,13 @@
 
 suppressPackageStartupMessages({ library(readxl); library(openxlsx) })
 a <- commandArgs(trailingOnly = TRUE)
-if (length(a) < 2) a <- c(intersect(c("Baza obligacji 2.xlsx", "baza_obligacji_BGK.xlsx"), list.files())[1], "kursy_stopy_wzor.xlsx", "etap3a_wynik.xlsx")  # bez argumentow: pliki z biezacego folderu
-if (is.na(a[1])) stop("Brak pliku bazy BGK w folderze (Baza obligacji 2.xlsx albo baza_obligacji_BGK.xlsx)")
+if (length(a) < 2) a <- c("zrodla/baza_obligacji_BGK.xlsx", "../etap1/zrodla/kursy_stopy_wzor.xlsx", "etap3a_wynik.xlsx")  # bez argumentow: folder etap3a
 PLIK_BAZA <- a[1]; PLIK_KS <- a[2]; PLIK_WYNIK <- if (length(a) >= 3) a[3] else "etap3a_wynik.xlsx"
 
 # ------------------------------------------------------------------ ustawienia
 POCZ <- as.Date("2006-01-01")        # poczatek rachunku
 KON <- as.Date("2026-12-31")         # koniec rachunku (ostatni dzien ostatniego kwartalu)
-POMIN_FUNDUSZ <- c("własne", "wlasne")
+POMIN_FUNDUSZ <- c("w\u0142asne", "wlasne")
 KFD_2006 <- data.frame(seria = paste0("KFD_EUR_2006_rata", 1:4), isin = paste0("KFD_EUR_2006_rata", 1:4), fundusz = "KFD",
                        waluta = "EUR", data = as.Date("2006-07-01"), wykup = as.Date(paste0(2013:2016, "-07-01")),
                        kwota = 50, cena = 100, kupon_pct = 4.0387, rent_pct = 4.0387,

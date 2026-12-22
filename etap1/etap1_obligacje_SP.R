@@ -3,7 +3,7 @@
 # Uzycie:
 #   Rscript etap1_obligacje_SP.R  BAZA_MF.xls  KURSY_STOPY.xlsx  [WYNIK.xlsx]
 # np.
-#   Rscript etap1_obligacje_SP.R baza_transakcji_obligacje_zagraniczne.xls kursy_stopy.xlsx etap1_wynik.xlsx
+#   Rscript etap1_obligacje_SP.R zrodla/baza_transakcji_obligacje_zagraniczne.xls zrodla/kursy_stopy_wzor.xlsx etap1_wynik.xlsx
 #
 # Wejscie:
 #   1. Baza transakcji MF na obligacjach zagranicznych (arkusz "Operacje_Operations", kwoty w mln waluty), plik .xls z gov.pl.
@@ -40,7 +40,7 @@
 
 suppressPackageStartupMessages({ library(readxl); library(openxlsx) })
 a <- commandArgs(trailingOnly = TRUE)
-if (length(a) < 2) a <- c("Baza_transakcji_-_obligacje_zagraniczne.xls", "kursy_stopy_wzor.xlsx", "etap1_wynik.xlsx")  # bez argumentow: pliki z biezacego folderu
+if (length(a) < 2) a <- c("zrodla/baza_transakcji_obligacje_zagraniczne.xls", "zrodla/kursy_stopy_wzor.xlsx", "etap1_wynik.xlsx")  # bez argumentow: folder etap1
 PLIK_BAZA <- a[1]; PLIK_KS <- a[2]; PLIK_WYNIK <- if (length(a) >= 3) a[3] else "etap1_wynik.xlsx"
 
 # ------------------------------------------------------------------ ustawienia
